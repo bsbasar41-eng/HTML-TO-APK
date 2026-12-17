@@ -50,7 +50,8 @@ function mainKeyboard() {
     [
       { text: "📘 How it works", callback_data: "help" },
       { text: "ℹ️ About", callback_data: "about" }
-    ]
+    ],
+    [{ text: "📚 How to Sign & Rename APK", callback_data: "sign_guide" }]
   ] };
 }
 function cancelKeyboard() {
@@ -108,9 +109,7 @@ async function handleMessage(message, env) {
     return;
   }
   if (/^\/help(\s|$)/.test(text)) {
-    await send(env, chatId,
-      "<b>📘 How it works</b>\n\n1. Choose Create APK\n2. Enter an app name\n3. Upload .html, .htm, or .zip\n4. Upload a PNG/JPEG icon\n5. Review and build\n\n⚠️ Test builds use temporary signing keys.",
-      mainKeyboard());
+    await send(env, chatId, "<b>📘 How to Use</b>\n\n<b>1. Create your app</b>\n• Tap <b>🚀 Create APK</b>\n• Send your app name\n• Upload your website as an <code>.html</code>, <code>.htm</code>, or <code>.zip</code> file\n• Upload a PNG/JPEG app icon\n\n<b>2. Build</b>\n• Review your app details\n• Tap <b>✅ Build APK</b>\n• Wait for the build service to finish\n• Your APK will be sent here\n\n<b>3. Sign & Install</b>\n• Open the generated APK in APK Tool M\n• Use <b>Quick Sign</b>\n• Install the signed APK on your Android device\n\n<b>Important:</b> This version accepts HTML/ZIP uploads. Website URL import and Fullscreen/Splash Screen customization are not available yet. Builds use a temporary signing key and are for testing.", mainKeyboard());
     return;
   }
   if (/^\/cancel(\s|$)/.test(text)) {
@@ -224,9 +223,9 @@ async function handleCallback(callback, env) {
     await clearSession(env, chatId);
     await send(env, chatId, "Choose an option below:", mainKeyboard());
   } else if (callback.data === "help") {
-    await send(env, chatId,
-      "<b>📘 How it works</b>\n\n1. Enter an app name\n2. Upload HTML/ZIP\n3. Upload PNG/JPEG icon\n4. Review and build\n\nBuilds are test APKs.",
-      mainKeyboard());
+    await send(env, chatId, "<b>📘 How to Use</b>\n\n<b>1. Create your app</b>\n• Tap <b>🚀 Create APK</b>\n• Send your app name\n• Upload your website as an <code>.html</code>, <code>.htm</code>, or <code>.zip</code> file\n• Upload a PNG/JPEG app icon\n\n<b>2. Build</b>\n• Review your app details\n• Tap <b>✅ Build APK</b>\n• Wait for the build service to finish\n• Your APK will be sent here\n\n<b>3. Sign & Install</b>\n• Open the generated APK in APK Tool M\n• Use <b>Quick Sign</b>\n• Install the signed APK on your Android device\n\n<b>Important:</b> This version accepts HTML/ZIP uploads. Website URL import and Fullscreen/Splash Screen customization are not available yet. Builds use a temporary signing key and are for testing.", mainKeyboard());
+  } else if (callback.data === "sign_guide") {
+    await send(env, chatId, "<b>📚 How to Sign & Rename APK</b>\n\n<b>Sign the APK</b>\n1. Download the APK sent by this bot.\n2. Open APK Tool M on your Android device.\n3. Choose the generated APK.\n4. Select <b>Quick Sign</b>.\n5. After signing finishes, install the signed APK.\n\n<b>Rename the app or change its icon</b>\n• In APK Tool M, open <b>Common Edit</b> for the APK.\n• Change the app name or icon if those options are available.\n• Save the edited APK, sign it again if required, then install it.\n\nOnly edit APKs you own or have permission to modify. Keep the original APK as a backup.", mainKeyboard());
   } else if (callback.data === "about") {
     await send(env, chatId, "<b>ℹ️ APK Converter Studio</b>\nHTML/HTM/ZIP to Android test APK using the configured build service.", mainKeyboard());
   } else if (callback.data === "new") {
