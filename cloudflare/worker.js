@@ -46,22 +46,22 @@ async function send(env, chatId, text, replyMarkup) {
 }
 function mainKeyboard() {
   return { inline_keyboard: [
-    [{ text: "🚀 Create APK", callback_data: "new" }],
+    [{ text: "🚀 Create APK", callback_data: "new", style: "success" }],
     [
-      { text: "📘 How it works", callback_data: "help" },
-      { text: "ℹ️ About", callback_data: "about" }
+      { text: "📘 How it works", callback_data: "help", style: "primary" },
+      { text: "ℹ️ About", callback_data: "about", style: "primary" }
     ],
-    [{ text: "📚 How to Sign & Rename APK", callback_data: "sign_guide" }]
+    [{ text: "📚 How to Sign & Rename APK", callback_data: "sign_guide", style: "primary" }]
   ] };
 }
 function cancelKeyboard() {
-  return { inline_keyboard: [[{ text: "🔴 Cancel", callback_data: "cancel" }]] };
+  return { inline_keyboard: [[{ text: "🔴 Cancel", callback_data: "cancel", style: "danger" }]] };
 }
 function confirmKeyboard() {
   return { inline_keyboard: [
     [
-      { text: "🟢 Build APK", callback_data: "build" },
-      { text: "🔵 Rename", callback_data: "rename" }
+      { text: "🟢 Build APK", callback_data: "build", style: "success" },
+      { text: "🔵 Rename", callback_data: "rename", style: "primary" }
     ],
     [{ text: "🔴 Cancel", callback_data: "cancel" }]
   ] };
