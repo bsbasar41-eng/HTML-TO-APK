@@ -1,4 +1,4 @@
-name = "apk-converter-bot"
+name = "html-to-apk"
 main = "worker.js"
 compatibility_date = "2026-12-17"
 
