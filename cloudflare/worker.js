@@ -55,15 +55,15 @@ function mainKeyboard() {
   ] };
 }
 function cancelKeyboard() {
-  return { inline_keyboard: [[{ text: "✖️ Cancel", callback_data: "cancel" }]] };
+  return { inline_keyboard: [[{ text: "🔴 Cancel", callback_data: "cancel" }]] };
 }
 function confirmKeyboard() {
   return { inline_keyboard: [
     [
-      { text: "✅ Build APK", callback_data: "build" },
-      { text: "✏️ Rename", callback_data: "rename" }
+      { text: "🟢 Build APK", callback_data: "build" },
+      { text: "🔵 Rename", callback_data: "rename" }
     ],
-    [{ text: "✖️ Cancel", callback_data: "cancel" }]
+    [{ text: "🔴 Cancel", callback_data: "cancel" }]
   ] };
 }
 async function getSession(env, chatId) {
